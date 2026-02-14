@@ -1,0 +1,166 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pour Mimi Dei ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin:0;
+    padding:0;
+    background-color:#f5f0e6; /* beige doux */
+    font-family: 'Playfair Display', serif;
+    text-align:center;
+    overflow-x:hidden;
+}
+
+/* PAGE 1 */
+#page1{
+    margin-top:80px;
+}
+
+.lock-box{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    width:80%;
+    max-width:300px;
+    margin:auto;
+    box-shadow:0 0 15px rgba(0,0,0,0.2);
+}
+
+input{
+    padding:10px;
+    border-radius:10px;
+    border:1px solid #ccc;
+    width:80%;
+}
+
+button{
+    margin-top:10px;
+    padding:10px 20px;
+    border:none;
+    border-radius:10px;
+    background:#6a0dad;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+/* PAGE 2 */
+#page2{
+    display:none;
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    min-height:100vh;
+    background-color:#f5f0e6;
+    color:#333;
+    padding:40px 20px;
+    overflow-y:auto;
+}
+
+/* Prénom */
+#prenom {
+    font-size:50px;
+    font-weight:bold;
+    margin-bottom:40px;
+    opacity:0;
+}
+
+/* Grand cœur central */
+#grandHeart{
+    font-size:100px;
+    color:#ff6b81;
+    opacity:0;
+    transition: opacity 1s ease-in;
+    margin-bottom:30px;
+}
+
+/* Discours scrollable */
+#discours{
+    display:none;
+    margin:20px auto;
+    font-size:22px;
+    line-height:1.5;
+    width:80%;
+    max-width:500px;
+    background: rgba(255,255,255,0.3);
+    padding:15px;
+    border-radius:10px;
+    overflow-y:auto;
+    max-height:300px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div id="page1">
+    <h1>🔒 Devine le mot de passe</h1>
+    <div class="lock-box">
+        <input type="password" id="password" placeholder="Mot secret">
+        <br>
+        <button onclick="checkPassword()">Ouvrir</button>
+    </div>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2">
+    <div id="prenom">Mimi Dei</div>
+    <div id="grandHeart">💖</div>
+    <div id="discours">
+        💌<br><br>
+        Je voulais juste te dire quelque chose de simple.<br>
+        Tu es une bonne personne, et ça se voit.<br>
+        Tu me surprends souvent et j'aime vraiment ça.<br>
+        Tu es drôle… surtout quand tu te disputes avec moi 😄<br>
+        Même dans ces moments-là, ça me fait sourire.<br>
+        J'aime parler avec toi, même quand nos conversations sont courtes.<br>
+        Ça me fait toujours plaisir.<br>
+        Merci d'être ma Valentine aujourd'hui. 💖<br><br>
+        -- De la part de Nathan
+    </div>
+</div>
+
+<audio id="music" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a73467.mp3?filename=romantic-piano-110624.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function checkPassword(){
+    var pass = document.getElementById("password").value.toLowerCase();
+    if(pass === "bruce wayne"){
+        document.getElementById("page1").style.display="none";
+        document.getElementById("page2").style.display="block";
+        document.getElementById("music").play();
+
+        // Affiche prénom
+        let prenom = document.getElementById("prenom");
+        prenom.style.opacity = 1;
+
+        // Affiche grand cœur
+        let heart = document.getElementById("grandHeart");
+        setTimeout(()=>{
+            heart.style.opacity = 1;
+        }, 800);
+
+        // Affiche le discours après
+        let discours = document.getElementById("discours");
+        setTimeout(()=>{
+            discours.style.display = "block";
+        }, 1600);
+
+    }else{
+        alert("Mot de passe incorrect 😢");
+    }
+}
+</script>
+
+</body>
+</html>
